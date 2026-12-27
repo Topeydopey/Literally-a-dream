@@ -9,17 +9,11 @@ public class PlayerMovement : MonoBehaviour
     [Header("Player 2 Settings")]
     public GameObject player2; // Reference to Player 2 GameObject
 
-    public bool isPaused = false; // Variable to track if the cat is paused
-
     private void Update()
     {
-        if (Time.timeScale == 0f) return; // The pause menu is open
+        if (Time.timeScale == 0f) return; // The pause menu or slot machine is open
 
-        if (!isPaused) // Only handle movement if not paused
-        {
-            HandleMovement();
-        }
-
+        HandleMovement();
         HandlePlayer2Toggle();
     }
 
@@ -48,16 +42,5 @@ public class PlayerMovement : MonoBehaviour
                 player2.SetActive(!player2.activeSelf);
             }
         }
-    }
-
-    public void PauseMovement()
-    {
-        isPaused = true; // Pause the cat's movement
-        body.linearVelocity = Vector2.zero; // Stop all velocity
-    }
-
-    public void ResumeMovement()
-    {
-        isPaused = false; // Resume the cat's movement
     }
 }

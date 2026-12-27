@@ -1,6 +1,7 @@
+using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 
 public class SlotMachineSprites : MonoBehaviour
 {
@@ -23,25 +24,30 @@ public class SlotMachineSprites : MonoBehaviour
     public int spinCost = 10; // Points deducted for each spin
     public int smallWinReward = 20; // Points rewarded for small win
     public int jackpotReward = 100; // Points rewarded for jackpot
+    [Range(0f, 1f)] public float luckySevenChance = 0.15f; // With the lucky seven, how often a slot copies the one before it
+
+    public bool IsSpinning { get; private set; }
 
     private AudioSource audioSource;
-    private bool isSpinning = false;
 
-    private void Start()
+    private void Awake()
     {
         // Ensure there's an AudioSource attached to this GameObject
         audioSource = GetComponent<AudioSource>();
         if (audioSource == null)
         {
-            Debug.LogWarning("No AudioSource found on SlotMachineSprites object. Adding one automatically.");
             audioSource = gameObject.AddComponent<AudioSource>();
         }
     }
 
+    private void OnEnable()
+    {
+        resultText.text = "Spin to win!\n" + spinCost + " points a spin";
+    }
 
     public void Spin()
     {
-        if (isSpinning) return;
+        if (IsSpinning) return;
 
         // Deduct score for spinning
         if (!ScoreManager.instance.DeductScore(spinCost))
@@ -50,114 +56,92 @@ public class SlotMachineSprites : MonoBehaviour
             return;
         }
 
-        isSpinning = true;
-
-        PlaySound(buttonPressSound);
-
+        IsSpinning = true;
         spinButton.interactable = false;
-
-        StartCoroutine(ShuffleSlot(slot1Image, slotDelay * 0));
-        StartCoroutine(ShuffleSlot(slot2Image, slotDelay * 1));
-        StartCoroutine(ShuffleSlot(slot3Image, slotDelay * 2, true));
+        PlaySound(buttonPressSound);
+        StartCoroutine(PlaySpin());
     }
 
-    private System.Collections.IEnumerator ShuffleSlot(Image slotImage, float delay, bool isLast = false)
+    private IEnumerator PlaySpin()
     {
-        yield return new WaitForSeconds(delay);
+        Sprite symbol1 = RandomSymbol();
+        Sprite symbol2 = NextSymbol(symbol1);
+        Sprite symbol3 = NextSymbol(symbol2);
 
-        float elapsedTime = 0f;
+        StartCoroutine(ShuffleSlot(slot1Image, slotDelay * 0, symbol1));
+        StartCoroutine(ShuffleSlot(slot2Image, slotDelay * 1, symbol2));
+        yield return ShuffleSlot(slot3Image, slotDelay * 2, symbol3);
+
+        audioSource.Stop();
+        ShowResult(symbol1, symbol2, symbol3);
+
+        spinButton.interactable = true;
+        IsSpinning = false;
+    }
+
+    private Sprite RandomSymbol()
+    {
+        return slotSymbols[Random.Range(0, slotSymbols.Length)];
+    }
+
+    private Sprite NextSymbol(Sprite previous)
+    {
+        bool isLucky = Inventory.Has(ShopItem.LuckySeven) && Random.value < luckySevenChance;
+        return isLucky ? previous : RandomSymbol();
+    }
+
+    private IEnumerator ShuffleSlot(Image slotImage, float delay, Sprite finalSymbol)
+    {
+        yield return Wait(delay);
 
         if (!audioSource.isPlaying)
         {
             PlaySound(spinningSound, true);
         }
 
-        while (elapsedTime < shuffleDuration)
+        for (float elapsedTime = 0f; elapsedTime < shuffleDuration; elapsedTime += shuffleSpeed)
         {
-            slotImage.sprite = slotSymbols[Random.Range(0, slotSymbols.Length)];
-            yield return new WaitForSeconds(shuffleSpeed);
-            elapsedTime += shuffleSpeed;
+            slotImage.sprite = RandomSymbol();
+            yield return Wait(shuffleSpeed);
         }
 
-        Sprite finalSymbol = slotSymbols[Random.Range(0, slotSymbols.Length)];
         slotImage.sprite = finalSymbol;
+    }
 
-        if (isLast)
+    // The level is frozen while its slot machine is open, so count real time instead,
+    // except while the pause menu is open on top (the only thing that pauses the sound)
+    private static IEnumerator Wait(float seconds)
+    {
+        while (seconds > 0f)
         {
-            audioSource.Stop();
-            CheckResult();
+            yield return null;
+            if (!AudioListener.pause) seconds -= Time.unscaledDeltaTime;
         }
     }
 
-    private void CheckResult()
+    private void ShowResult(Sprite symbol1, Sprite symbol2, Sprite symbol3)
     {
-        Sprite slot1 = slot1Image.sprite;
-        Sprite slot2 = slot2Image.sprite;
-        Sprite slot3 = slot3Image.sprite;
-
-        if (slot1 == slot2 && slot2 == slot3)
+        if (symbol1 == symbol2 && symbol2 == symbol3)
         {
-            resultText.text = "Jackpot! You win!";
-            PlaySound(winSound);
-            ScoreManager.instance.AddScore(jackpotReward);
+            Win("Jackpot! You win!", jackpotReward);
         }
-        else if (slot1 == slot2 || slot2 == slot3 || slot1 == slot3)
+        else if (symbol1 == symbol2 || symbol2 == symbol3 || symbol1 == symbol3)
         {
-            resultText.text = "You got a small win!";
-            PlaySound(winSound);
-            ScoreManager.instance.AddScore(smallWinReward);
+            Win("You got a small win!", smallWinReward);
         }
         else
         {
             resultText.text = "Try again!";
             PlaySound(loseSound);
         }
-
-        spinButton.interactable = true;
-        isSpinning = false;
     }
 
-    public void ResetSlotMachine()
+    private void Win(string message, int reward)
     {
-        Debug.Log("ResetSlotMachine method called."); // Debug log for tracking
-
-        // Reset result text
-        if (resultText != null)
-        {
-            resultText.text = "Spin to win!";
-            resultText.transform.rotation = Quaternion.identity;
-        }
-        else
-        {
-            Debug.LogError("ResultText reference is missing!");
-        }
-
-        // Enable spin button
-        if (spinButton != null)
-        {
-            spinButton.interactable = true;
-        }
-        else
-        {
-            Debug.LogError("SpinButton reference is missing!");
-        }
-
-        // Stop any ongoing audio
-        if (audioSource != null && audioSource.isPlaying)
-        {
-            audioSource.Stop();
-            Debug.Log("Audio stopped.");
-        }
-        else if (audioSource == null)
-        {
-            Debug.LogError("AudioSource reference is missing!");
-        }
-
-        // Reset spinning state
-        isSpinning = false;
-        Debug.Log("Slot machine reset complete.");
+        resultText.text = message + "\n+" + reward + " points";
+        PlaySound(winSound);
+        ScoreManager.instance.AddScore(reward);
     }
-
 
     private void PlaySound(AudioClip clip, bool loop = false)
     {

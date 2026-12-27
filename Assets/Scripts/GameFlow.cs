@@ -2,19 +2,19 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// Moves between the menu and the level. The score outlives scene changes, so each of these clears it.
+/// Moves between the menu and the level. The score and bought items outlive scene changes, so each of these clears them.
 /// </summary>
 public static class GameFlow
 {
     public static void StartNewRun()
     {
-        ResetScore();
+        ResetRun();
         SceneManager.LoadScene("MainLevel");
     }
 
     public static void ReturnToMainMenu()
     {
-        ResetScore();
+        ResetRun();
         SceneManager.LoadScene("MainMenu");
     }
 
@@ -31,8 +31,9 @@ public static class GameFlow
 #endif
     }
 
-    private static void ResetScore()
+    private static void ResetRun()
     {
+        Inventory.Clear();
         if (ScoreManager.instance != null)
         {
             ScoreManager.instance.ResetScore();

@@ -79,7 +79,7 @@ public class PauseMenu : MonoBehaviour
     {
         isOpen = paused;
         panel.SetActive(paused);
-        Time.timeScale = paused ? 0f : 1f;
+        if (paused) GamePause.Hold(this); else GamePause.Release(this);
         AudioListener.pause = paused; // The music ignores this, so the volume slider can be heard
     }
 }

@@ -2,22 +2,12 @@ using UnityEngine;
 
 public class Mine : MonoBehaviour
 {
-    public GameObject explosionPrefab; // Reference to the explosion effect prefab
+    public GameObject explosionPrefab; // The explosion effect, which also plays the sound
     public AudioClip explosionSound; // Explosion sound
+    public float explosionDuration = 3f; // Time before the explosion is removed, long enough for its sound
     public int scorePenalty = 20; // Points to deduct when triggered
 
-    private AudioSource audioSource;
     private bool hasExploded = false; // Ensure the mine only goes off once
-
-    private void Awake()
-    {
-        // Add or get an AudioSource component
-        audioSource = GetComponent<AudioSource>();
-        if (audioSource == null)
-        {
-            audioSource = gameObject.AddComponent<AudioSource>();
-        }
-    }
 
     private void OnEnable()
     {
@@ -30,14 +20,21 @@ public class Mine : MonoBehaviour
 
         hasExploded = true;
 
+        GameObject explosion = PooledObject.Spawn(explosionPrefab, transform.position, Quaternion.identity, explosionDuration);
+        explosion.GetComponent<AudioSource>().PlayOneShot(explosionSound);
+
+        if (Inventory.Has(ShopItem.HardHat))
+        {
+            Inventory.Remove(ShopItem.HardHat); // The hat takes the hit instead
+            PooledObject.Despawn(gameObject);
+            return;
+        }
+
         // Stop the player's movement
         if (other.TryGetComponent(out PlayerMovement playerMovement))
         {
             playerMovement.enabled = false;
         }
-
-        Instantiate(explosionPrefab, transform.position, Quaternion.identity);
-        audioSource.PlayOneShot(explosionSound);
 
         ScoreManager.instance.AddScore(-scorePenalty);
         FindAnyObjectByType<DeathSequence>().Play();

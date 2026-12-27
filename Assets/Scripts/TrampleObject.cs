@@ -38,7 +38,7 @@ public class TrampleObject : MonoBehaviour
             trampled.GetComponent<AudioSource>().PlayOneShot(sound, soundVolume);
         }
 
-        ScoreManager.instance.AddScore(scoreValue);
+        ScoreManager.instance.AddScore(Inventory.Has(ShopItem.GoldenCat) ? scoreValue * 2 : scoreValue);
         PooledObject.Despawn(gameObject);
     }
 }

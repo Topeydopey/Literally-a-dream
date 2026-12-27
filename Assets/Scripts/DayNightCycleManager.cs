@@ -12,13 +12,14 @@ public class DayNightCycleManager : MonoBehaviour
     public Light2D sunLight; // The Light2D acting as the sun
     public Light2D globalLight; // The global light (ambient light)
     public Transform hat;
-    public Transform catHead; // Where the hat sits at night
-    public Transform hatOffScreenLocation; // Where the hat waits during the day
+    public Transform catHead; // Where the hat sits when worn, at night or when bought
+    public Transform hatOffScreenLocation; // Where the hat waits otherwise
 
     [Header("Cycle Settings")]
     public int cycleThreshold = 50; // Points between day and night
     public float transitionDuration = 2f; // Duration of the transition
     public float hatDropSpeed = 1f; // Speed of the hat dropping/rising
+    public float hatBounce = 0.6f; // How high the hat jumps when a mine hits it at night
 
     [Header("Day Settings")]
     public Color daySunColor = Color.white; // Sunlight color for day
@@ -35,11 +36,13 @@ public class DayNightCycleManager : MonoBehaviour
     private void OnEnable()
     {
         ScoreManager.ScoreChanged += OnScoreChanged;
+        Inventory.Changed += OnInventoryChanged;
     }
 
     private void OnDisable()
     {
         ScoreManager.ScoreChanged -= OnScoreChanged;
+        Inventory.Changed -= OnInventoryChanged;
     }
 
     private void Start()
@@ -63,6 +66,15 @@ public class DayNightCycleManager : MonoBehaviour
         isNight = shouldBeNight;
         StopAllCoroutines();
         StartCoroutine(TransitionLights());
+        StartCoroutine(MoveHat());
+    }
+
+    // In the level this only happens when a mine knocks the hard hat off
+    private void OnInventoryChanged()
+    {
+        // At night it bounces and lands again, because the cat still needs the light
+        if (isNight) hat.localPosition += Vector3.up * hatBounce;
+
         StartCoroutine(MoveHat());
     }
 
@@ -104,6 +116,7 @@ public class DayNightCycleManager : MonoBehaviour
 
     private Vector3 HatTarget()
     {
-        return (isNight ? catHead : hatOffScreenLocation).localPosition;
+        bool isWorn = isNight || Inventory.Has(ShopItem.HardHat);
+        return (isWorn ? catHead : hatOffScreenLocation).localPosition;
     }
 }
