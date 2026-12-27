@@ -26,13 +26,13 @@ public class ArrowKeyPlayerMovement : MonoBehaviour
         }
 
         // Add vertical movement
-        float yVelocity = body.velocity.y; // Keep the current Y velocity if there's no vertical input
+        float yVelocity = body.linearVelocity.y; // Keep the current Y velocity if there's no vertical input
         if (Mathf.Abs(yInput) > 0)
         {
             yVelocity = yInput * moveSpeed; // Player-controlled vertical input
         }
 
         // Set the Rigidbody2D velocity to combine automatic rightward movement and player input
-        body.velocity = new Vector2(xVelocity, yVelocity);
+        body.linearVelocity = new Vector2(xVelocity, yVelocity);
     }
 }

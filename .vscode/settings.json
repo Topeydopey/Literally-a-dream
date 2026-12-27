@@ -56,5 +56,5 @@
         "temp/": true,
         "Temp/": true
     },
-    "dotnet.defaultSolution": "Literally-a-dream.sln"
+    "dotnet.defaultSolution": "Literally-a-dream.slnx"
 }

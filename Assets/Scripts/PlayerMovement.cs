@@ -55,14 +55,14 @@ public class PlayerMovement : MonoBehaviour
         xVelocity = Mathf.Max(xVelocity, 0); // Clamp xVelocity to ensure it doesn't go below 0
 
         // Add vertical movement
-        float yVelocity = body.velocity.y; // Keep the current Y velocity if there's no vertical input
+        float yVelocity = body.linearVelocity.y; // Keep the current Y velocity if there's no vertical input
         if (Mathf.Abs(yInput) > 0)
         {
             yVelocity = yInput * moveSpeed; // Player-controlled vertical input
         }
 
         // Set the Rigidbody2D velocity to combine automatic rightward movement and player input
-        body.velocity = new Vector2(xVelocity, yVelocity);
+        body.linearVelocity = new Vector2(xVelocity, yVelocity);
     }
 
     private void HandlePlayer2Toggle()
@@ -81,7 +81,7 @@ public class PlayerMovement : MonoBehaviour
     public void PauseMovement()
     {
         isPaused = true; // Pause the cat's movement
-        body.velocity = Vector2.zero; // Stop all velocity
+        body.linearVelocity = Vector2.zero; // Stop all velocity
     }
 
     public void ResumeMovement()
