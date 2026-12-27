@@ -8,12 +8,13 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Player 2 Settings")]
     public GameObject player2; // Reference to Player 2 GameObject
-    public KeyCode togglePlayer2Key = KeyCode.M; // Key to toggle Player 2
 
     public bool isPaused = false; // Variable to track if the cat is paused
 
     private void Update()
     {
+        if (Time.timeScale == 0f) return; // The pause menu is open
+
         if (!isPaused) // Only handle movement if not paused
         {
             HandleMovement();
@@ -24,42 +25,13 @@ public class PlayerMovement : MonoBehaviour
 
     private void HandleMovement()
     {
-        // Get input for W/D keys (horizontal) and W/S keys (vertical)
-        float xInput = 0f;
-        float yInput = 0f;
+        Vector2 input = GameInput.Player1Move;
 
-        if (Input.GetKey(KeyCode.D))
-        {
-            xInput = 1f; // Move right
-        }
+        // The cat always walks to the right, and moving right only speeds it up
+        float xVelocity = autoMoveSpeed + Mathf.Max(input.x, 0f) * moveSpeed;
 
-        if (Input.GetKey(KeyCode.W))
-        {
-            yInput = 1f; // Move up
-        }
-        else if (Input.GetKey(KeyCode.S))
-        {
-            yInput = -1f; // Move down
-        }
-
-        // Set automatic rightward movement
-        float xVelocity = autoMoveSpeed;
-
-        // Add player-controlled movement on the X-axis
-        if (xInput > 0) // Only allow "D" (right input) to increase speed
-        {
-            xVelocity += xInput * moveSpeed;
-        }
-
-        // Prevent backward movement
-        xVelocity = Mathf.Max(xVelocity, 0); // Clamp xVelocity to ensure it doesn't go below 0
-
-        // Add vertical movement
-        float yVelocity = body.linearVelocity.y; // Keep the current Y velocity if there's no vertical input
-        if (Mathf.Abs(yInput) > 0)
-        {
-            yVelocity = yInput * moveSpeed; // Player-controlled vertical input
-        }
+        // Keep the current Y velocity if there's no vertical input
+        float yVelocity = input.y != 0f ? input.y * moveSpeed : body.linearVelocity.y;
 
         // Set the Rigidbody2D velocity to combine automatic rightward movement and player input
         body.linearVelocity = new Vector2(xVelocity, yVelocity);
@@ -68,7 +40,7 @@ public class PlayerMovement : MonoBehaviour
     private void HandlePlayer2Toggle()
     {
         // Check if the toggle key is pressed
-        if (Input.GetKeyDown(togglePlayer2Key))
+        if (GameInput.TogglePlayer2Pressed)
         {
             // Toggle Player 2's active state
             if (player2 != null)

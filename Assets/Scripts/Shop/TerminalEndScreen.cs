@@ -46,6 +46,6 @@ public class TerminalEndScreen : MonoBehaviour
 
         // Wait 2 seconds, then exit (or restart where exiting isn't possible)
         yield return new WaitForSeconds(2f);
-        GameExit.QuitOrRestart();
+        GameFlow.QuitOrReturnToMenu();
     }
 }

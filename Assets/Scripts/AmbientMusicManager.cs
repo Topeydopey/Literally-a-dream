@@ -21,6 +21,7 @@ public class AmbientMusicManager : MonoBehaviour
         audioSource.clip = ambientMusic;
         audioSource.volume = musicVolume;
         audioSource.loop = true;
+        audioSource.ignoreListenerPause = true; // Keep playing in the pause menu
     }
 
     private void Start()
