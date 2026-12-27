@@ -17,6 +17,8 @@ public class SlotMachineSprites : MonoBehaviour
     public float shuffleDuration = 2f;
     public float slotDelay = 0.5f;
 
+    public ParticleSystem winEffect; // Coins that burst out, more for bigger wins
+
     public AudioClip buttonPressSound;
     public AudioClip spinningSound;
     public AudioClip winSound;
@@ -146,6 +148,7 @@ public class SlotMachineSprites : MonoBehaviour
     {
         resultText.text = message + "\n+" + reward + " points";
         PlaySound(winSound);
+        winEffect.Emit(Mathf.Clamp(reward / 2, 8, 80));
         ScoreManager.instance.AddScore(reward);
     }
 

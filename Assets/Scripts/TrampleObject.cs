@@ -5,7 +5,8 @@ using UnityEngine;
 /// </summary>
 public class TrampleObject : MonoBehaviour
 {
-    public GameObject trampledVersion; // The flattened version left behind, which plays the sound
+    public GameObject trampledVersion; // The flattened version left behind, which plays the sound and effects
+    public ScorePopup scorePopup; // The points that float up
     public int scoreValue = 10;
     public string trampleTag = "Cat"; // Tag of the object that can trample this
     public AudioClip[] trampleSounds; // One is picked at random when trampled
@@ -38,7 +39,12 @@ public class TrampleObject : MonoBehaviour
             trampled.GetComponent<AudioSource>().PlayOneShot(sound, soundVolume);
         }
 
-        ScoreManager.instance.AddScore(Inventory.Has(ShopItem.GoldenCat) ? scoreValue * 2 : scoreValue);
+        int points = Inventory.Has(ShopItem.GoldenCat) ? scoreValue * 2 : scoreValue;
+        ScoreManager.instance.AddScore(points);
+
+        GameObject popup = PooledObject.Spawn(scorePopup.gameObject, transform.position, Quaternion.identity, scorePopup.duration);
+        popup.GetComponent<ScorePopup>().Show(points);
+
         PooledObject.Despawn(gameObject);
     }
 }

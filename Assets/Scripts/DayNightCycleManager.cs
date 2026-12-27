@@ -33,6 +33,9 @@ public class DayNightCycleManager : MonoBehaviour
 
     private bool isNight = false; // Tracks whether it is currently night
 
+    /// <summary>0 in full daylight, 1 at night, and in between while it changes.</summary>
+    public float NightAmount { get; private set; }
+
     private void OnEnable()
     {
         ScoreManager.ScoreChanged += OnScoreChanged;
@@ -80,8 +83,7 @@ public class DayNightCycleManager : MonoBehaviour
 
     private IEnumerator TransitionLights()
     {
-        // Start from the current brightness, in case the last transition was cut short
-        float start = Mathf.InverseLerp(dayGlobalIntensity, nightGlobalIntensity, globalLight.intensity);
+        float start = NightAmount; // The last transition may have been cut short
         float target = isNight ? 1f : 0f;
 
         for (float timer = 0f; timer < transitionDuration; timer += Time.deltaTime)
@@ -95,6 +97,7 @@ public class DayNightCycleManager : MonoBehaviour
 
     private void SetLights(float nightAmount)
     {
+        NightAmount = nightAmount;
         sunLight.color = Color.Lerp(daySunColor, nightSunColor, nightAmount);
         sunLight.intensity = Mathf.Lerp(daySunIntensity, nightSunIntensity, nightAmount);
         globalLight.intensity = Mathf.Lerp(dayGlobalIntensity, nightGlobalIntensity, nightAmount);

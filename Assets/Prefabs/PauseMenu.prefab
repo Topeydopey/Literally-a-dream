@@ -1706,7 +1706,7 @@ MonoBehaviour:
   m_text: 'P: Pause'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: cd9754e23aa9d4f4c887f0444229376a, type: 2}
-  m_sharedMaterial: {fileID: -85984727309488922, guid: cd9754e23aa9d4f4c887f0444229376a, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 9cc7a4b48e406b84389a309d4537f981, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

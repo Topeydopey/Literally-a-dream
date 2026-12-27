@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 929985312840077372}
   - component: {fileID: 3126415737434655375}
   - component: {fileID: 1519894861397518306}
+  - component: {fileID: 2533571331933680555}
   m_Layer: 0
   m_Name: Tree
   m_TagString: Untagged
@@ -252,6 +253,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrampleObject
   trampledVersion: {fileID: 7915691502780934677, guid: 8e5ebbccea2eaa54787028468265b652, type: 3}
+  scorePopup: {fileID: 2816350576621455587, guid: 9a9671c18d5aba343a6b90d6f6f6f6bc, type: 3}
   scoreValue: 1
   trampleTag: Cat
   trampleSounds:
@@ -260,3 +262,15 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 5f862556424896942a86271e6e774356, type: 3}
   soundVolume: 0.4
   trampledDespawnTime: 10
+--- !u!114 &2533571331933680555
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5109085038732115880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1732eea04a88e684abb1548d2f88c5dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FieldDepth
