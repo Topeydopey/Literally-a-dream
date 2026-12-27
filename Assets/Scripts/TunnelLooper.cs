@@ -14,7 +14,9 @@ public class TunnelLooper : MonoBehaviour
         // Check if the tunnel has moved off-screen
         if (transform.position.x <= offscreenPosition)
         {
-            transform.position = new Vector2(resetPosition, transform.position.y);
+            // Jump by the full distance instead of snapping to resetPosition. Snapping loses the bit
+            // it overshot, which leaves a thin gap between the two pieces.
+            transform.position += Vector3.right * (resetPosition - offscreenPosition);
         }
     }
 }

@@ -66,7 +66,19 @@ MonoBehaviour:
       - rid: 1918038187955978270
       - rid: 1918038187955978271
     m_RuntimeSettings:
-      m_List: []
+      m_List:
+      - rid: 1918038187955978244
+      - rid: 1918038187955978245
+      - rid: 1918038187955978247
+      - rid: 1918038187955978250
+      - rid: 1918038187955978251
+      - rid: 1918038187955978255
+      - rid: 1918038187955978256
+      - rid: 1918038187955978260
+      - rid: 1918038187955978261
+      - rid: 1918038187955978262
+      - rid: 1918038187955978265
+      - rid: 1918038187955978266
   m_AssetVersion: 9
   m_ObsoleteDefaultVolumeProfile: {fileID: 0}
   m_RenderingLayerNames:
@@ -135,7 +147,7 @@ MonoBehaviour:
       type: {class: RenderGraphSettings, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.Runtime}
       data:
         m_Version: 0
-        m_EnableRenderCompatibilityMode: 1
+        m_EnableRenderCompatibilityMode: 0
     - rid: 1918038187955978246
       type: {class: PostProcessData/TextureResources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.Runtime}
       data:
