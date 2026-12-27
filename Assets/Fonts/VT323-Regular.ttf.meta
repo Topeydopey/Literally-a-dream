@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: ed6b6ec0991a22548b862c589ed21780
+guid: 9cd7f29b7e8d3be4d9fe5b8a35519180
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - Roboto Mono
+  - VT323
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0
