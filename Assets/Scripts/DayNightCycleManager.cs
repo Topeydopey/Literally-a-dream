@@ -1,20 +1,24 @@
 using UnityEngine;
 using UnityEngine.Rendering.Universal; // Required for Light2D
-using UnityEngine.SceneManagement; // Required for scene-loaded event
 using System.Collections;
 
 /// <summary>
 /// Works out day or night from the score: each block of cycleThreshold points swaps between them.
-/// Because it is derived from the score, it can't skip a change or drift when a scene reloads.
+/// Because it is derived from the score, it can't skip a change or drift when the level reloads.
 /// </summary>
 public class DayNightCycleManager : MonoBehaviour
 {
-    private Light2D sunLight; // The Light2D acting as the sun
-    private Light2D globalLight; // The global light (ambient light)
+    [Header("Scene References")]
+    public Light2D sunLight; // The Light2D acting as the sun
+    public Light2D globalLight; // The global light (ambient light)
+    public Transform hat;
+    public Transform catHead; // Where the hat sits at night
+    public Transform hatOffScreenLocation; // Where the hat waits during the day
 
     [Header("Cycle Settings")]
     public int cycleThreshold = 50; // Points between day and night
     public float transitionDuration = 2f; // Duration of the transition
+    public float hatDropSpeed = 1f; // Speed of the hat dropping/rising
 
     [Header("Day Settings")]
     public Color daySunColor = Color.white; // Sunlight color for day
@@ -26,52 +30,24 @@ public class DayNightCycleManager : MonoBehaviour
     public float nightSunIntensity = 0.5f; // Sunlight intensity for night
     public float nightGlobalIntensity = 0.3f; // Global light intensity for night
 
-    private Transform hat;
-    private Transform catHead; // Where the hat sits at night
-    private Transform hatOffScreenLocation; // Where the hat waits during the day
-
-    [Header("Hat Settings")]
-    public float hatDropSpeed = 5f; // Speed of the hat dropping/rising
-
     private bool isNight = false; // Tracks whether it is currently night
-
-    // The shop, menu and ending have no sky, so there is nothing to change there
-    private bool HasSky => sunLight != null && globalLight != null;
 
     private void OnEnable()
     {
-        SceneManager.sceneLoaded += OnSceneLoaded;
+        ScoreManager.ScoreChanged += OnScoreChanged;
     }
 
     private void OnDisable()
     {
-        SceneManager.sceneLoaded -= OnSceneLoaded;
+        ScoreManager.ScoreChanged -= OnScoreChanged;
     }
 
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    private void Start()
     {
-        StopAllCoroutines();
-        FindSceneReferences();
-
-        // A freshly loaded level always starts in daylight, so match it to the score straight away
-        int score = ScoreManager.instance != null ? ScoreManager.instance.GetScore() : 0;
-        isNight = IsNightAt(score);
-        ApplyImmediately();
-    }
-
-    private void FindSceneReferences()
-    {
-        sunLight = FindTagged<Light2D>("SunLight");
-        globalLight = FindTagged<Light2D>("GlobalLight");
-        hat = FindTagged<Transform>("Hat");
-        catHead = FindTagged<Transform>("CatHead");
-        hatOffScreenLocation = FindTagged<Transform>("HatOffScreenLocation");
-    }
-
-    private static T FindTagged<T>(string tag) where T : Component
-    {
-        GameObject found = GameObject.FindWithTag(tag);
-        return found != null ? found.GetComponent<T>() : null;
+        // The score carries over between runs, so the level may need to open at night
+        isNight = IsNightAt(ScoreManager.CurrentScore);
+        SetLights(isNight ? 1f : 0f);
+        hat.localPosition = HatTarget();
     }
 
     private bool IsNightAt(int score)
@@ -79,80 +55,55 @@ public class DayNightCycleManager : MonoBehaviour
         return score / cycleThreshold % 2 == 1;
     }
 
-    public void OnScoreChanged(int score)
+    private void OnScoreChanged(int score)
     {
         bool shouldBeNight = IsNightAt(score);
         if (shouldBeNight == isNight) return;
 
         isNight = shouldBeNight;
-
-        if (HasSky)
-        {
-            StopAllCoroutines();
-            StartCoroutine(TransitionLights());
-            StartCoroutine(MoveHat());
-        }
+        StopAllCoroutines();
+        StartCoroutine(TransitionLights());
+        StartCoroutine(MoveHat());
     }
 
     private IEnumerator TransitionLights()
     {
-        Color startSunColor = sunLight.color;
-        float startSunIntensity = sunLight.intensity;
-        float startGlobalIntensity = globalLight.intensity;
+        // Start from the current brightness, in case the last transition was cut short
+        float start = Mathf.InverseLerp(dayGlobalIntensity, nightGlobalIntensity, globalLight.intensity);
+        float target = isNight ? 1f : 0f;
 
-        Color targetSunColor = isNight ? nightSunColor : daySunColor;
-        float targetSunIntensity = isNight ? nightSunIntensity : daySunIntensity;
-        float targetGlobalIntensity = isNight ? nightGlobalIntensity : dayGlobalIntensity;
-
-        float timer = 0f;
-        while (timer < transitionDuration)
+        for (float timer = 0f; timer < transitionDuration; timer += Time.deltaTime)
         {
+            SetLights(Mathf.Lerp(start, target, timer / transitionDuration));
             yield return null;
-            if (!HasSky) yield break; // The scene changed mid-transition
-
-            timer += Time.deltaTime;
-            float t = Mathf.Clamp01(timer / transitionDuration);
-            sunLight.color = Color.Lerp(startSunColor, targetSunColor, t);
-            sunLight.intensity = Mathf.Lerp(startSunIntensity, targetSunIntensity, t);
-            globalLight.intensity = Mathf.Lerp(startGlobalIntensity, targetGlobalIntensity, t);
         }
+
+        SetLights(target);
+    }
+
+    private void SetLights(float nightAmount)
+    {
+        sunLight.color = Color.Lerp(daySunColor, nightSunColor, nightAmount);
+        sunLight.intensity = Mathf.Lerp(daySunIntensity, nightSunIntensity, nightAmount);
+        globalLight.intensity = Mathf.Lerp(dayGlobalIntensity, nightGlobalIntensity, nightAmount);
     }
 
     private IEnumerator MoveHat()
     {
-        if (hat == null || catHead == null || hatOffScreenLocation == null) yield break;
-
         // The hat, head and off-screen point all travel with the cat, so move in local space
         Vector3 start = hat.localPosition;
-        float timer = 0f;
 
-        while (timer < 1f)
+        for (float timer = 0f; timer < 1f; timer += Time.deltaTime * hatDropSpeed)
         {
-            yield return null;
-            if (hat == null) yield break; // The scene changed mid-transition
-
-            timer += Time.deltaTime * hatDropSpeed;
             hat.localPosition = Vector3.Lerp(start, HatTarget(), Mathf.SmoothStep(0f, 1f, timer));
+            yield return null;
         }
+
+        hat.localPosition = HatTarget();
     }
 
     private Vector3 HatTarget()
     {
-        Transform target = isNight ? catHead : hatOffScreenLocation;
-        return hat.parent != null ? hat.parent.InverseTransformPoint(target.position) : target.position;
-    }
-
-    private void ApplyImmediately()
-    {
-        if (!HasSky) return;
-
-        sunLight.color = isNight ? nightSunColor : daySunColor;
-        sunLight.intensity = isNight ? nightSunIntensity : daySunIntensity;
-        globalLight.intensity = isNight ? nightGlobalIntensity : dayGlobalIntensity;
-
-        if (hat != null && catHead != null && hatOffScreenLocation != null)
-        {
-            hat.localPosition = HatTarget();
-        }
+        return (isNight ? catHead : hatOffScreenLocation).localPosition;
     }
 }

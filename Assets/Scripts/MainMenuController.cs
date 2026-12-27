@@ -10,12 +10,7 @@ public class MainMenuController : MonoBehaviour
     public float transitionDelay = 1f; // Delay after fade-out before loading the next scene
     private bool buttonClicked = false; // Tracks whether the button has been clicked
 
-    void Start()
-    {
-        // Assign the OnClick event for the start button
-        startButton.onClick.AddListener(OnStartButtonClicked);
-    }
-
+    // Called by the button's OnClick event in the Inspector
     public void OnStartButtonClicked()
     {
         // Prevent the button from being clicked multiple times
@@ -23,8 +18,6 @@ public class MainMenuController : MonoBehaviour
 
         buttonClicked = true; // Mark the button as clicked
         startButton.interactable = false; // Disable the button
-
-        Debug.Log("Button Pressed");
 
         // Play the sound effect
         if (audioSource != null)

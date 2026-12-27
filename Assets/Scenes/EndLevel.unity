@@ -1303,8 +1303,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f3616e7faa182cb448e42242ac3ddf86, type: 2}
-  m_sharedMaterial: {fileID: -8760543103899224608, guid: f3616e7faa182cb448e42242ac3ddf86, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 7c6804b020ea78949a7c757bf7e84e03, type: 2}
+  m_sharedMaterial: {fileID: 3608516653263150183, guid: 7c6804b020ea78949a7c757bf7e84e03, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1328,8 +1328,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 22
-  m_fontSizeBase: 22
+  m_fontSize: 28
+  m_fontSizeBase: 28
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

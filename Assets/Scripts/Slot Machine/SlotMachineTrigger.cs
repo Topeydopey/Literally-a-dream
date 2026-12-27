@@ -15,6 +15,13 @@ public class SlotMachineTrigger : MonoBehaviour
                 playerMovement.PauseMovement();
             }
 
+            // Spawned slot machines can't have the scene's UI assigned beforehand, so look it up
+            if (slotMachineUI == null)
+            {
+                SlotMachineSprites slotMachine = FindAnyObjectByType<SlotMachineSprites>(FindObjectsInactive.Include);
+                if (slotMachine != null) slotMachineUI = slotMachine.gameObject;
+            }
+
             // Activate the Slot Machine UI
             if (slotMachineUI != null)
             {
@@ -32,8 +39,8 @@ public class SlotMachineTrigger : MonoBehaviour
                 }
             }
 
-            // Destroy the slot machine object after interaction
-            Destroy(gameObject);
+            // Remove the slot machine object after interaction
+            PooledObject.Despawn(gameObject);
         }
     }
 }

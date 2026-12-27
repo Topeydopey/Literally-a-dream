@@ -1634,7 +1634,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d70aa72481b23944845750779a73ec6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fadeOutAnimator: {fileID: 2076553627}
+  fadeOutAnimator: {fileID: 0}
   audioSource: {fileID: 1788833063}
   startButton: {fileID: 1365207802}
   transitionDelay: 1
@@ -2327,6 +2327,7 @@ GameObject:
   - component: {fileID: 1332469685}
   - component: {fileID: 1332469684}
   - component: {fileID: 1332469683}
+  - component: {fileID: 1332469686}
   m_Layer: 5
   m_Name: ScoreText
   m_TagString: Untagged
@@ -2356,8 +2357,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Things Stomped:'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f3616e7faa182cb448e42242ac3ddf86, type: 2}
-  m_sharedMaterial: {fileID: -8760543103899224608, guid: f3616e7faa182cb448e42242ac3ddf86, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 7c6804b020ea78949a7c757bf7e84e03, type: 2}
+  m_sharedMaterial: {fileID: 3608516653263150183, guid: 7c6804b020ea78949a7c757bf7e84e03, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2381,8 +2382,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 52.5
-  m_fontSizeBase: 52.5
+  m_fontSize: 74.5
+  m_fontSizeBase: 74.5
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -2453,6 +2454,27 @@ RectTransform:
   m_AnchoredPosition: {x: -682, y: 418}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1332469686
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1332469682}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd456bd4db5bf764295010c167ec6924, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScoreDisplay
+  label: 'Total Points: '
+  wobbleOnGain: 0
+  maxRotationIntensity: 30
+  rotationIncreaseRate: 1.8
+  rotationDecreaseRate: 5
+  baseRotationSpeed: 10
+  baseColorChangeSpeed: 0.02
+  maxColorChangeMultiplier: 3
+  colorChangeThreshold: 15
 --- !u!1 &1365207800
 GameObject:
   m_ObjectHideFlags: 0
@@ -3211,51 +3233,6 @@ Transform:
   - {fileID: 738277937}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1798042154
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1798042156}
-  - component: {fileID: 1798042155}
-  m_Layer: 0
-  m_Name: ShopManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1798042155
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1798042154}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7a217ef72b3e5ef40a9263c0d851e0b0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  totalScoreText: {fileID: 1332469683}
---- !u!4 &1798042156
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1798042154}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1803821476
 GameObject:
   m_ObjectHideFlags: 0
@@ -3970,7 +3947,6 @@ SceneRoots:
   - {fileID: 1788833064}
   - {fileID: 402642951}
   - {fileID: 1803821477}
-  - {fileID: 1798042156}
   - {fileID: 461560135}
   - {fileID: 1598101079}
   - {fileID: 1101373760}

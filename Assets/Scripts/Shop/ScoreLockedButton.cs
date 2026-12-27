@@ -20,7 +20,7 @@ public class ScoreLockedButton : MonoBehaviour
     private void OnLockedButtonClicked()
     {
         // Check if the player's score meets the threshold
-        if (ScoreManager.instance != null && ScoreManager.instance.GetScore() >= scoreThreshold)
+        if (ScoreManager.CurrentScore >= scoreThreshold)
         {
             // Play success sound
             if (audioSource != null && successSound != null)

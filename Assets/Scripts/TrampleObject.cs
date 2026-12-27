@@ -1,51 +1,44 @@
 using UnityEngine;
 
+/// <summary>
+/// Anything the cat can stomp, such as trees and humans.
+/// </summary>
 public class TrampleObject : MonoBehaviour
 {
-    public GameObject trampledVersion; // A version of the object that appears after being trampled
+    public GameObject trampledVersion; // The flattened version left behind, which plays the sound
     public int scoreValue = 10;
     public string trampleTag = "Cat"; // Tag of the object that can trample this
-    public AudioClip[] trampleSounds; // Array of sounds to play when trampled
+    public AudioClip[] trampleSounds; // One is picked at random when trampled
     public float soundVolume = 1f; // Volume of the trample sound (0 to 1)
+    public float trampledDespawnTime = 10f; // Time before the flattened version is removed, long enough to scroll off screen
 
     private bool isTrampled = false; // Ensure trample logic runs only once
+
+    private void OnEnable()
+    {
+        isTrampled = false; // This object may be a reused one
+    }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag(trampleTag) && !isTrampled)
         {
-            isTrampled = true; // Mark as trampled to prevent duplicate execution
+            isTrampled = true;
             Trample();
         }
     }
 
     private void Trample()
     {
-        // Choose a random sound to play
-        AudioClip randomSound = null;
+        GameObject trampled = PooledObject.Spawn(trampledVersion, transform.position, transform.rotation, trampledDespawnTime);
+
         if (trampleSounds.Length > 0)
         {
-            int randomIndex = Random.Range(0, trampleSounds.Length);
-            randomSound = trampleSounds[randomIndex];
+            AudioClip sound = trampleSounds[Random.Range(0, trampleSounds.Length)];
+            trampled.GetComponent<AudioSource>().PlayOneShot(sound, soundVolume);
         }
 
-        // Instantiate the trampled version
-        if (trampledVersion != null)
-        {
-            GameObject trampledObject = Instantiate(trampledVersion, transform.position, transform.rotation);
-
-            // Pass the sound and volume to the TrampledSoundPlayer
-            TrampledSoundPlayer soundPlayer = trampledObject.GetComponent<TrampledSoundPlayer>();
-            if (soundPlayer != null && randomSound != null)
-            {
-                soundPlayer.PlaySound(randomSound, soundVolume); // Pass volume here
-            }
-        }
-
-        // Add score when the object is trampled
         ScoreManager.instance.AddScore(scoreValue);
-
-        // Destroy the original object
-        Destroy(gameObject);
+        PooledObject.Despawn(gameObject);
     }
 }
