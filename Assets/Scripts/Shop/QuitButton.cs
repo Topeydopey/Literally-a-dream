@@ -6,10 +6,7 @@ public class QuitButton : MonoBehaviour
     {
         Debug.Log("Quit button clicked! Exiting game...");
 
-        // Exit the application
-        Application.Quit();
-
-        // Note: In the Unity editor, Application.Quit() won't work.
-        // Use Debug.Log to verify functionality while testing in the editor.
+        // Exit the application, or go back to the main menu where exiting isn't possible
+        GameExit.QuitOrRestart();
     }
 }

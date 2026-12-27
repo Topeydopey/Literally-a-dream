@@ -24,7 +24,7 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         // Find the ScoreManager in the scene
-        scoreManager = FindObjectOfType<ScoreManager>();
+        scoreManager = FindAnyObjectByType<ScoreManager>();
         if (scoreManager == null)
         {
             Debug.LogError("ScoreManager not found in the scene! Ensure it is present.");

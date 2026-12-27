@@ -9,8 +9,6 @@ public class TerminalEndScreen : MonoBehaviour
     public AudioClip endSound; // Sound to play at the end of typing
     private AudioSource audioSource; // Audio source for playing sounds
 
-    private bool isTypingComplete = false;
-
     void Start()
     {
         // Get or add an AudioSource component
@@ -37,9 +35,6 @@ public class TerminalEndScreen : MonoBehaviour
             terminalText.text += "\n"; // Add a new line after each message
         }
 
-        // Typing complete
-        isTypingComplete = true;
-
         // Play the end sound
         if (endSound != null)
         {
@@ -47,10 +42,10 @@ public class TerminalEndScreen : MonoBehaviour
         }
 
         // Log the completion for debugging
-        Debug.Log("All messages have been typed. Exiting the game in 2 seconds...");
+        Debug.Log("All messages have been typed. Leaving the ending in 2 seconds...");
 
-        // Wait 2 seconds and exit the application
+        // Wait 2 seconds, then exit (or restart where exiting isn't possible)
         yield return new WaitForSeconds(2f);
-        Application.Quit();
+        GameExit.QuitOrRestart();
     }
 }

@@ -7,6 +7,7 @@ public class TrampleTree : MonoBehaviour
     public int scoreValue = 10; // Score value for trampling the tree
     public AudioClip[] trampleSounds; // Array of sounds to play when the tree is trampled
     public float soundVolume = 1f; // Volume of the trample sound (0 to 1)
+    public float trampledDespawnTime = 10f; // Time before the trampled tree is removed, long enough to scroll off screen
 
     private AudioSource audioSource;
     private SpriteRenderer spriteRenderer;
@@ -55,7 +56,8 @@ public class TrampleTree : MonoBehaviour
         // Instantiate the trampled version of the tree
         if (trampledVersion != null)
         {
-            Instantiate(trampledVersion, transform.position, transform.rotation);
+            GameObject trampledTree = Instantiate(trampledVersion, transform.position, transform.rotation);
+            Destroy(trampledTree, trampledDespawnTime);
         }
 
         // Choose a random sound to play

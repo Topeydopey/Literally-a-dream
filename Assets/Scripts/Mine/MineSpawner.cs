@@ -7,6 +7,7 @@ public class MineSpawner : MonoBehaviour
     public Vector2 spawnRangeY = new Vector2(-4f, 4f); // Vertical range for spawning
     public int mineSpawnThreshold = 100; // Score required to start spawning mines
     public float despawnTime = 10f; // Time before the mine despawns
+    public GameObject deathScreen; // Shown when the cat steps on a mine
 
     private void Start()
     {
@@ -28,6 +29,7 @@ public class MineSpawner : MonoBehaviour
 
             // Instantiate the mine prefab and schedule its despawn
             GameObject mine = Instantiate(minePrefab, spawnPosition, Quaternion.identity);
+            mine.GetComponent<Mine>().deathScreen = deathScreen;
             Destroy(mine, despawnTime); // Destroy the mine after the despawn time
         }
     }

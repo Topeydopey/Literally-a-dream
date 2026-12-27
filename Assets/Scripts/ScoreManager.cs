@@ -25,7 +25,7 @@ public class ScoreManager : MonoBehaviour
     public float colorChangeThreshold = 15f; // Threshold for rotation intensity to trigger color change
 
     private Color defaultColor = Color.white; // Default white color
-    private bool isEffectActive = false; // Ensure effects only run when active
+    private Coroutine effectRoutine; // The running wobble effect, if any
 
     private void Awake()
     {
@@ -63,47 +63,35 @@ public class ScoreManager : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        // Try to find the ScoreText object in the new scene
+        // The old score text was destroyed with its scene, so the effect on it has to stop too
+        StopEffects();
+
         if (scoreText == null)
         {
+            // Only the main level has a score text. The menu, shop and ending don't.
             GameObject scoreTextObject = GameObject.FindWithTag("ScoreText");
             if (scoreTextObject != null)
             {
                 scoreText = scoreTextObject.GetComponent<TextMeshProUGUI>();
-                UpdateScoreText(); // Ensure the score is displayed correctly
-            }
-            else
-            {
-                Debug.LogError("ScoreText object not found in the new scene! Ensure it has the correct tag.");
             }
         }
-        if (isEffectActive)
-        {
-            StartCoroutine(PlayEffects()); // Restart the effects when the scene loads
-        }
+
+        UpdateScoreText();
     }
+
     public void AddScore(int amount)
     {
-        score += amount;
-        UpdateScoreText();
+        SetScore(score + amount);
 
-        // Check for day-night cycle
-        if (dayNightCycleManager != null)
+        // Only celebrate gaining points, and only where there is a score text to wobble
+        if (amount > 0 && scoreText != null)
         {
-            dayNightCycleManager.CheckForDayNightCycle(score);
-        }
+            currentRotationIntensity = Mathf.Min(currentRotationIntensity + rotationIncreaseRate, maxRotationIntensity);
 
-        // Increase the rotation intensity
-        currentRotationIntensity += rotationIncreaseRate;
-        if (currentRotationIntensity > maxRotationIntensity)
-        {
-            currentRotationIntensity = maxRotationIntensity;
-        }
-
-        // Start the rotation and color effect if not already running
-        if (!isEffectActive)
-        {
-            StartCoroutine(PlayEffects());
+            if (effectRoutine == null)
+            {
+                effectRoutine = StartCoroutine(PlayEffects());
+            }
         }
     }
 
@@ -111,24 +99,51 @@ public class ScoreManager : MonoBehaviour
     {
         if (score >= amount)
         {
-            score -= amount;
-            UpdateScoreText();
+            SetScore(score - amount);
             return true; // Deduction successful
         }
         return false; // Not enough points
     }
 
+    public void ResetScore()
+    {
+        SetScore(0);
+    }
+
+    private void SetScore(int newScore)
+    {
+        score = Mathf.Max(newScore, 0);
+        UpdateScoreText();
+
+        if (dayNightCycleManager != null)
+        {
+            dayNightCycleManager.OnScoreChanged(score);
+        }
+    }
+
     private void UpdateScoreText()
     {
-        scoreText.text = "Things Stomped: " + score;
+        if (scoreText != null)
+        {
+            scoreText.text = "Things Stomped: " + score;
+        }
+    }
+
+    private void StopEffects()
+    {
+        if (effectRoutine != null)
+        {
+            StopCoroutine(effectRoutine);
+            effectRoutine = null;
+        }
+        currentRotationIntensity = 0f;
     }
 
     private IEnumerator PlayEffects()
     {
-        isEffectActive = true;
         float elapsedTime = 0f;
 
-        while (currentRotationIntensity > 0)
+        while (currentRotationIntensity > 0 && scoreText != null)
         {
             elapsedTime += Time.deltaTime;
 
@@ -150,18 +165,17 @@ public class ScoreManager : MonoBehaviour
             }
 
             // Gradually reduce the rotation intensity
-            currentRotationIntensity -= rotationDecreaseRate * Time.deltaTime;
-            if (currentRotationIntensity < 0)
-            {
-                currentRotationIntensity = 0;
-            }
+            currentRotationIntensity = Mathf.Max(currentRotationIntensity - rotationDecreaseRate * Time.deltaTime, 0f);
 
             yield return null;
         }
 
         // Reset rotation and color after the effect ends
-        scoreText.transform.rotation = Quaternion.identity;
-        scoreText.color = defaultColor;
-        isEffectActive = false;
+        if (scoreText != null)
+        {
+            scoreText.transform.rotation = Quaternion.identity;
+            scoreText.color = defaultColor;
+        }
+        effectRoutine = null;
     }
 }
