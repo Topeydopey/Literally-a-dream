@@ -8,6 +8,7 @@ public class TrampleObject : MonoBehaviour
     public GameObject trampledVersion; // The flattened version left behind, which plays the sound and effects
     public ScorePopup scorePopup; // The points that float up
     public int scoreValue = 10;
+    public bool isHuman = false; // Counted apart from trees for the ending
     public string trampleTag = "Cat"; // Tag of the object that can trample this
     public AudioClip[] trampleSounds; // One is picked at random when trampled
     public float soundVolume = 1f; // Volume of the trample sound (0 to 1)
@@ -41,6 +42,7 @@ public class TrampleObject : MonoBehaviour
 
         int points = Inventory.Has(ShopItem.GoldenCat) ? scoreValue * 2 : scoreValue;
         ScoreManager.instance.AddScore(points);
+        if (isHuman) RunStats.HumansStomped++; else RunStats.TreesStomped++;
 
         GameObject popup = PooledObject.Spawn(scorePopup.gameObject, transform.position, Quaternion.identity, scorePopup.duration);
         popup.GetComponent<ScorePopup>().Show(points);

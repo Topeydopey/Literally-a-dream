@@ -34,6 +34,7 @@ public static class GameFlow
     private static void ResetRun()
     {
         Inventory.Clear();
+        RunStats.Clear();
         if (ScoreManager.instance != null)
         {
             ScoreManager.instance.ResetScore();

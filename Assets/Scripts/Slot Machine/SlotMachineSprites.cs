@@ -64,6 +64,7 @@ public class SlotMachineSprites : MonoBehaviour
         }
 
         hasFreeSpin = false;
+        RunStats.SlotSpins++;
         IsSpinning = true;
         spinButton.interactable = false;
         PlaySound(buttonPressSound);

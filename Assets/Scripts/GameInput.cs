@@ -22,6 +22,10 @@ public static class GameInput
 
     public static bool BackPressed => AnyPadPressed(pad => pad.buttonEast);
 
+    // For moving on where there is no button to select, so a click counts too
+    public static bool ConfirmPressed => KeyPressed(Key.Space) || KeyPressed(Key.E) || KeyPressed(Key.Enter)
+        || (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) || AnyPadPressed(pad => pad.buttonSouth);
+
     public static bool HasGamepad => Gamepad.all.Count > 0;
 
     private static Vector2 Keys(Key left, Key right, Key down, Key up)
