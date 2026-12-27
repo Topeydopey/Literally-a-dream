@@ -3043,17 +3043,18 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 8ddf5639e693c344e8c7c90b4c0eb115, type: 3}
   - {fileID: 21300000, guid: 7f0e5b3dd462fa34abfe40252d560f0f, type: 3}
   - {fileID: 21300000, guid: 8ec18ad33f863e44e972e2f6db7520e7, type: 3}
+  jackpotRewards: 640000003c000000c800000028000000
   shuffleSpeed: 0.1
-  shuffleDuration: 2
-  slotDelay: 0.5
+  shuffleDuration: 1.5
+  slotDelay: 0.4
   buttonPressSound: {fileID: 8300000, guid: d0e0e1634c593464ba12a4e2ab1089b6, type: 3}
   spinningSound: {fileID: 8300000, guid: ff69fdce1ecaf804592d9090c4ae69a0, type: 3}
   winSound: {fileID: 8300000, guid: 1a039ad157b5ec645aaa483fcc4072df, type: 3}
   loseSound: {fileID: 8300000, guid: 23c532f5d8c183f4ea98c24bf3a942cc, type: 3}
   spinCost: 20
-  smallWinReward: 15
-  jackpotReward: 100
-  luckySevenChance: 0.15
+  smallWinReward: 20
+  firstSpinFree: 0
+  luckySevenChance: 0.1
 --- !u!1 &971359813
 GameObject:
   m_ObjectHideFlags: 0

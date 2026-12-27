@@ -12,6 +12,7 @@ public class SlotMachineSprites : MonoBehaviour
     public Button spinButton;
 
     public Sprite[] slotSymbols;
+    public int[] jackpotRewards; // Points for three of each symbol, in the same order
     public float shuffleSpeed = 0.1f;
     public float shuffleDuration = 2f;
     public float slotDelay = 0.5f;
@@ -21,14 +22,15 @@ public class SlotMachineSprites : MonoBehaviour
     public AudioClip winSound;
     public AudioClip loseSound;
 
-    public int spinCost = 10; // Points deducted for each spin
+    public int spinCost = 20; // Points deducted for each spin
     public int smallWinReward = 20; // Points rewarded for small win
-    public int jackpotReward = 100; // Points rewarded for jackpot
-    [Range(0f, 1f)] public float luckySevenChance = 0.15f; // With the lucky seven, how often a slot copies the one before it
+    public bool firstSpinFree = false; // Whether each visit starts with a free spin
+    [Range(0f, 1f)] public float luckySevenChance = 0.1f; // With the lucky seven, how often a slot copies the one before it
 
     public bool IsSpinning { get; private set; }
 
     private AudioSource audioSource;
+    private bool hasFreeSpin = false;
 
     private void Awake()
     {
@@ -42,20 +44,24 @@ public class SlotMachineSprites : MonoBehaviour
 
     private void OnEnable()
     {
-        resultText.text = "Spin to win!\n" + spinCost + " points a spin";
+        hasFreeSpin = firstSpinFree;
+        resultText.text = hasFreeSpin ? "Spin to win!\nFirst one's free" : "Spin to win!\n" + PriceLabel;
     }
+
+    private string PriceLabel => spinCost + " points a spin";
 
     public void Spin()
     {
         if (IsSpinning) return;
 
         // Deduct score for spinning
-        if (!ScoreManager.instance.DeductScore(spinCost))
+        if (!hasFreeSpin && !ScoreManager.instance.DeductScore(spinCost))
         {
-            resultText.text = "Not enough points!";
+            resultText.text = "Not enough points!\n" + PriceLabel;
             return;
         }
 
+        hasFreeSpin = false;
         IsSpinning = true;
         spinButton.interactable = false;
         PlaySound(buttonPressSound);
@@ -123,7 +129,7 @@ public class SlotMachineSprites : MonoBehaviour
     {
         if (symbol1 == symbol2 && symbol2 == symbol3)
         {
-            Win("Jackpot! You win!", jackpotReward);
+            Win("Jackpot! You win!", jackpotRewards[System.Array.IndexOf(slotSymbols, symbol1)]);
         }
         else if (symbol1 == symbol2 || symbol2 == symbol3 || symbol1 == symbol3)
         {
@@ -131,7 +137,7 @@ public class SlotMachineSprites : MonoBehaviour
         }
         else
         {
-            resultText.text = "Try again!";
+            resultText.text = "Try again!\n" + PriceLabel;
             PlaySound(loseSound);
         }
     }
