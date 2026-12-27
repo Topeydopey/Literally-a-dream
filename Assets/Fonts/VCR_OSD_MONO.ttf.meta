@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 9cd7f29b7e8d3be4d9fe5b8a35519180
+guid: 6f5b01ecb04bb5e478d545b6807c96a8
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - VT323
+  - VCR OSD Mono
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0
