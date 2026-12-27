@@ -10,6 +10,8 @@ public class SlotMachineScreen : MonoBehaviour
     public SlotMachineSprites slotMachine;
     public Button leaveButton;
 
+    private bool isStillMoving = false; // Whether the keys that steered the cat here are still held
+
     public void Open()
     {
         if (gameObject.activeSelf) return;
@@ -17,6 +19,7 @@ public class SlotMachineScreen : MonoBehaviour
         gameObject.SetActive(true);
         GamePause.Hold(this);
         slotMachine.spinButton.Select();
+        isStillMoving = true;
     }
 
     // Called by the Leave button's OnClick event in the Inspector
@@ -36,6 +39,13 @@ public class SlotMachineScreen : MonoBehaviour
     private void Update()
     {
         leaveButton.interactable = !slotMachine.IsSpinning;
+
+        // The movement keys also choose buttons, so don't let running into the machine choose Leave
+        if (isStillMoving)
+        {
+            isStillMoving = GameInput.Player1Move != Vector2.zero;
+            slotMachine.spinButton.Select();
+        }
 
         // The sound is only paused while the pause menu is open on top, which uses the same button
         if (GameInput.BackPressed && !AudioListener.pause)

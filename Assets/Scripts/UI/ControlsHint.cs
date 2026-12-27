@@ -2,13 +2,11 @@ using TMPro;
 using UnityEngine;
 
 /// <summary>
-/// Shows the controls for a few seconds at the start of a new run, then fades away.
+/// Shows the controls for a few seconds at the start of a new run, then fades away. InputPrompt sets the text.
 /// </summary>
 [RequireComponent(typeof(TextMeshProUGUI))]
 public class ControlsHint : MonoBehaviour
 {
-    [TextArea] public string keyboardText;
-    [TextArea] public string gamepadText; // Used instead when a gamepad is connected
     public float showDuration = 8f;
     public float fadeDuration = 1.5f;
 
@@ -29,9 +27,6 @@ public class ControlsHint : MonoBehaviour
 
     private void Update()
     {
-        // Browsers only report a gamepad once a button is pressed, so keep checking
-        hintText.text = GameInput.HasGamepad ? gamepadText : keyboardText;
-
         timer += Time.deltaTime;
         hintText.alpha = 1f - Mathf.Clamp01((timer - showDuration) / fadeDuration);
         if (timer >= showDuration + fadeDuration)

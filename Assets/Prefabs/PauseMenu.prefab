@@ -455,7 +455,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1000, y: 252}
+  m_SizeDelta: {x: 1000, y: 290}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3025693600838606474
 CanvasRenderer:
@@ -498,7 +498,10 @@ MonoBehaviour:
     Player 2       Arrow keys   Right stick or
     2nd pad
 
-    Pause          P or Esc     Start'
+    Pause          P or Esc     Start
+
+    Menus          WASD, Space 
+    Left stick, A'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: cd9754e23aa9d4f4c887f0444229376a, type: 2}
   m_sharedMaterial: {fileID: -85984727309488922, guid: cd9754e23aa9d4f4c887f0444229376a, type: 2}
@@ -2415,7 +2418,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 10, y: 14}
+  m_SizeDelta: {x: 10, y: 2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &8818378363594823372
 GameObject:
