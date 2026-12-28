@@ -10,6 +10,7 @@ public class RainManager : MonoBehaviour
 
     [Header("Sound Settings")]
     public AudioClip rainSound; // Sound to play during rain
+    [Range(0f, 1f)] public float rainVolume = 0.35f; // Volume of the rain once faded in
     public float fadeDuration = 1f; // Duration of the fade-in/out effect
     private AudioSource audioSource;
 
@@ -63,7 +64,7 @@ public class RainManager : MonoBehaviour
         {
             audioSource.clip = rainSound;
             audioSource.Play();
-            StartCoroutine(FadeAudio(1f, fadeDuration)); // Fade in to full volume
+            StartCoroutine(FadeAudio(rainVolume, fadeDuration));
         }
     }
 
@@ -80,6 +81,13 @@ public class RainManager : MonoBehaviour
         {
             StartCoroutine(FadeAudio(0f, fadeDuration, true)); // Fade out and stop
         }
+    }
+
+    /// <summary>Silences the rain and starts no more of it, for when the level ends.</summary>
+    public void FadeOutSound(float duration)
+    {
+        StopAllCoroutines();
+        StartCoroutine(FadeAudio(0f, duration, true));
     }
 
     private System.Collections.IEnumerator FadeAudio(float targetVolume, float duration, bool stopAfterFade = false)

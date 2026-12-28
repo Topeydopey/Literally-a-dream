@@ -33,6 +33,7 @@ public class SlotMachineSprites : MonoBehaviour
 
     private AudioSource audioSource;
     private bool hasFreeSpin = false;
+    private Sprite[] restingSymbols; // What the slots show before the first spin
 
     private void Awake()
     {
@@ -42,10 +43,21 @@ public class SlotMachineSprites : MonoBehaviour
         {
             audioSource = gameObject.AddComponent<AudioSource>();
         }
+
+        // Otherwise every new visit would replay the last sound, such as an old jackpot
+        audioSource.playOnAwake = false;
+
+        restingSymbols = new[] { slot1Image.sprite, slot2Image.sprite, slot3Image.sprite };
     }
 
+    // Each visit starts fresh, without the last visit's result
     private void OnEnable()
     {
+        slot1Image.sprite = restingSymbols[0];
+        slot2Image.sprite = restingSymbols[1];
+        slot3Image.sprite = restingSymbols[2];
+        winEffect.Clear();
+
         hasFreeSpin = firstSpinFree;
         resultText.text = hasFreeSpin ? "Spin to win!\nFirst one's free" : "Spin to win!\n" + PriceLabel;
     }

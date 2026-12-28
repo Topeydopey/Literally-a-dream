@@ -3,13 +3,14 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// Fades the music, blacks out the screen and moves on to the shop after the cat dies.
+/// Fades the music and rain, blacks out the screen and moves on to the shop after the cat dies.
 /// Lives in the scene rather than on the mine, so it always finishes even if the mine is removed.
 /// </summary>
 public class DeathSequence : MonoBehaviour
 {
     public GameObject deathScreen; // Black screen, starts inactive
     public AmbientMusicManager ambientMusic; // Music to fade out
+    public RainManager rain; // Rain to fade out with the music
     public float blackoutDelay = 0.1f; // Delay before the blackout
     public float transitionDelay = 1f; // Additional delay before transitioning to the shop
     public string shopSceneName = "ShopMenu"; // Name of the shop scene
@@ -27,6 +28,7 @@ public class DeathSequence : MonoBehaviour
     private IEnumerator BlackoutAndTransition()
     {
         ambientMusic.FadeOutMusic();
+        rain.FadeOutSound(ambientMusic.fadeOutDuration);
         yield return new WaitForSeconds(blackoutDelay);
 
         deathScreen.SetActive(true);

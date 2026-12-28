@@ -18,6 +18,13 @@ public static class GameFlow
         SceneManager.LoadScene("MainMenu");
     }
 
+    /// <summary>For when the screen is already black, such as with closed eyes: the menu fades in from there.</summary>
+    public static void FadeIntoMainMenu(float duration)
+    {
+        ResetRun();
+        FadeInFromBlack.LoadScene("MainMenu", duration);
+    }
+
     /// <summary>
     /// Closes the game on desktop. A browser tab can't be closed from the game, and neither can
     /// Play Mode in the editor, so there it goes back to the main menu instead.
