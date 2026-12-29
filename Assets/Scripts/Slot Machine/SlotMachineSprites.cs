@@ -69,10 +69,14 @@ public class SlotMachineSprites : MonoBehaviour
         if (IsSpinning) return;
 
         // Deduct score for spinning
-        if (!hasFreeSpin && !ScoreManager.instance.DeductScore(spinCost))
+        if (!hasFreeSpin)
         {
-            resultText.text = "Not enough points!\n" + PriceLabel;
-            return;
+            if (!ScoreManager.instance.DeductScore(spinCost))
+            {
+                resultText.text = "Not enough points!\n" + PriceLabel;
+                return;
+            }
+            RunStats.SlotPointsSpent += spinCost;
         }
 
         hasFreeSpin = false;
@@ -144,10 +148,12 @@ public class SlotMachineSprites : MonoBehaviour
     {
         if (symbol1 == symbol2 && symbol2 == symbol3)
         {
+            RunStats.SlotJackpots++;
             Win("Jackpot! You win!", jackpotRewards[System.Array.IndexOf(slotSymbols, symbol1)]);
         }
         else if (symbol1 == symbol2 || symbol2 == symbol3 || symbol1 == symbol3)
         {
+            RunStats.SlotSmallWins++;
             Win("You got a small win!", smallWinReward);
         }
         else
@@ -163,6 +169,7 @@ public class SlotMachineSprites : MonoBehaviour
         PlaySound(winSound);
         winEffect.Emit(Mathf.Clamp(reward / 2, 8, 80));
         ScoreManager.instance.AddScore(reward);
+        RunStats.SlotPointsWon += reward;
     }
 
     // Only one at a time, so the result cuts off the spinning

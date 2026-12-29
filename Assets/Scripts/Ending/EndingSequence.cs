@@ -14,10 +14,15 @@ public class EndingSequence : MonoBehaviour
     [TextArea] public string roadLine = "Same old road. Just trees and hills.";
     [TextArea] public string treesLine = "Nobody out there stomped {0}."; // {0} becomes how many, such as "312 trees"
     [TextArea] public string humansLine = "Or {0}."; // Added if there were any
+    [TextArea] public string slotsLine = "Or played a slot machine {0}."; // Only for players who gambled
+    [TextArea] public string slotsGainedLine = "And gained {0} from it."; // Followed by one of these three
+    [TextArea] public string slotsLostLine = "And lost {0} to it.";
+    [TextArea] public string slotsEvenLine = "And broke even.";
     [TextArea] public string dreamLine = "It was literally a dream.";
     [TextArea] public string doubtLine = "...right?";
     public float typingSpeed = 0.045f; // Time between each character
     public float readingTime = 2.2f; // How long a finished line stays
+    public float statsReadingTime = 1f; // How much longer the slot machine statistics stay
 
     [Header("Scene")]
     public Transform car;
@@ -32,6 +37,7 @@ public class EndingSequence : MonoBehaviour
     public SleepyEyes eyes;
     public CanvasGroup screen; // Everything below, which fades when leaving
     public TextMeshProUGUI caption;
+    public SlotStatsCard slotStats; // Only for players who gambled
     public CanvasGroup titleCard;
     public CanvasGroup skipPrompt;
 
@@ -53,6 +59,7 @@ public class EndingSequence : MonoBehaviour
         radioVolume = radio.musicVolume;
         SetLoudness(0f);
         caption.text = "";
+        slotStats.group.alpha = 0f;
         titleCard.alpha = 0f;
         skipPrompt.alpha = 0f;
         dreamLook.weight = 0f;
@@ -80,8 +87,8 @@ public class EndingSequence : MonoBehaviour
         yield return Say(wakeUpLine);
         BringIntoView(flattenedTree);
         yield return Say(roadLine);
-        BringIntoView(slotMachine);
         yield return Say(StompLine());
+        if (RunStats.SlotSpins > 0) yield return RememberSlots();
 
         caption.text = "";
         cat.gameObject.SetActive(true);
@@ -102,6 +109,19 @@ public class EndingSequence : MonoBehaviour
         yield return new WaitForSeconds(3f);
         yield return NodOff();
         yield return DriftIntoMenu(0.9f, 2.2f);
+    }
+
+    // The slot machine drifts past while its statistics appear, and then how it turned out
+    private IEnumerator RememberSlots()
+    {
+        BringIntoView(slotMachine);
+        StartCoroutine(Fade(0.6f, t => slotStats.group.alpha = t));
+        StartCoroutine(slotStats.RevealRows());
+        yield return Say(string.Format(slotsLine, Count(RunStats.SlotSpins, "time", "times")));
+        slotStats.RevealResult();
+        yield return Say(SlotsResultLine());
+        yield return new WaitForSeconds(statsReadingTime);
+        yield return Fade(0.6f, t => slotStats.group.alpha = 1f - t);
     }
 
     // Light shines through the lids first, then the eyes struggle open and slowly get used to the day
@@ -177,6 +197,14 @@ public class EndingSequence : MonoBehaviour
             line += "\n" + string.Format(humansLine, Count(RunStats.HumansStomped, "person", "people"));
         }
         return line;
+    }
+
+    private string SlotsResultLine()
+    {
+        int profit = RunStats.SlotProfit;
+        if (profit == 0) return slotsEvenLine;
+
+        return string.Format(profit > 0 ? slotsGainedLine : slotsLostLine, Count(Mathf.Abs(profit), "point", "points"));
     }
 
     private static string Count(int amount, string one, string many)
