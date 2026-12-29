@@ -9,8 +9,8 @@ public class ShopShelf : MonoBehaviour
     public TextMeshProUGUI descriptionText;
     public string idleText = "For sale"; // Shown when no item is selected
     public AudioSource audioSource;
-    public AudioClip buySound;
-    public AudioClip refuseSound;
+    public Sound buySound;
+    public Sound refuseSound;
 
     private void Start()
     {
@@ -41,14 +41,14 @@ public class ShopShelf : MonoBehaviour
         {
             ScoreManager.instance.DeductScore(price);
             Inventory.Add(item);
-            audioSource.PlayOneShot(buySound);
+            buySound.PlayOn(audioSource);
             descriptionText.text = "Sold!";
         }
     }
 
     private void Refuse(string reason)
     {
-        audioSource.PlayOneShot(refuseSound);
+        refuseSound.PlayOn(audioSource);
         descriptionText.text = reason;
     }
 }

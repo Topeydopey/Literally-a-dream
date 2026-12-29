@@ -6,8 +6,8 @@ public class ScoreLockedButton : MonoBehaviour
 {
     public Button lockedButton; // Reference to the button
     public AudioSource audioSource; // Reference to the AudioSource for playing sounds
-    public AudioClip insufficientScoreSound; // Sound to play when the score is insufficient
-    public AudioClip successSound; // Sound to play when the button is clicked successfully
+    public Sound insufficientScoreSound; // Sound to play when the score is insufficient
+    public Sound successSound; // Sound to play when the button is clicked successfully
     public int scoreThreshold = 500; // Minimum score required to unlock the button
     public string nextSceneName = "EndLevel"; // Name of the scene to load
 
@@ -23,10 +23,7 @@ public class ScoreLockedButton : MonoBehaviour
         if (ScoreManager.CurrentScore >= scoreThreshold)
         {
             // Play success sound
-            if (audioSource != null && successSound != null)
-            {
-                audioSource.PlayOneShot(successSound);
-            }
+            successSound.PlayOn(audioSource);
 
             // Disable the button to prevent multiple clicks
             lockedButton.interactable = false;
@@ -37,10 +34,7 @@ public class ScoreLockedButton : MonoBehaviour
         else
         {
             // Play insufficient score sound
-            if (audioSource != null && insufficientScoreSound != null)
-            {
-                audioSource.PlayOneShot(insufficientScoreSound);
-            }
+            insufficientScoreSound.PlayOn(audioSource);
 
             Debug.Log("Insufficient score to unlock this button!");
         }
@@ -49,9 +43,9 @@ public class ScoreLockedButton : MonoBehaviour
     private System.Collections.IEnumerator LoadNextScene()
     {
         // Wait for the sound to finish playing before transitioning
-        if (successSound != null)
+        if (successSound.clip != null)
         {
-            yield return new WaitForSeconds(successSound.length);
+            yield return new WaitForSeconds(successSound.clip.length);
         }
 
         // Load the next scene

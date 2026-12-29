@@ -150,8 +150,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   lockedButton: {fileID: 1897543318}
   audioSource: {fileID: 1788833063}
-  insufficientScoreSound: {fileID: 8300000, guid: d0e0e1634c593464ba12a4e2ab1089b6, type: 3}
-  successSound: {fileID: 8300000, guid: e8272e6dbd8f1e549a1cd57c3168691f, type: 3}
+  insufficientScoreSound:
+    clip: {fileID: 8300000, guid: d0e0e1634c593464ba12a4e2ab1089b6, type: 3}
+    volume: 0.85
+  successSound:
+    clip: {fileID: 8300000, guid: e8272e6dbd8f1e549a1cd57c3168691f, type: 3}
+    volume: 0.65
   scoreThreshold: 500
   nextSceneName: EndLevel
 --- !u!4 &9773498
@@ -473,8 +477,12 @@ MonoBehaviour:
   descriptionText: {fileID: 424412697}
   idleText: For sale
   audioSource: {fileID: 387763881}
-  buySound: {fileID: 8300000, guid: 33bb342dae123c44fb2805703bb5526a, type: 3}
-  refuseSound: {fileID: 8300000, guid: d0e0e1634c593464ba12a4e2ab1089b6, type: 3}
+  buySound:
+    clip: {fileID: 8300000, guid: 33bb342dae123c44fb2805703bb5526a, type: 3}
+    volume: 0.52
+  refuseSound:
+    clip: {fileID: 8300000, guid: d0e0e1634c593464ba12a4e2ab1089b6, type: 3}
+    volume: 0.85
 --- !u!82 &387763881
 AudioSource:
   m_ObjectHideFlags: 0
@@ -7433,6 +7441,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fadeOutAnimator: {fileID: 0}
   audioSource: {fileID: 1788833063}
+  startSound:
+    clip: {fileID: 8300000, guid: c799ea49f1bd95d4ab065dbe7dea401a, type: 3}
+    volume: 0.9
   startButton: {fileID: 1365207802}
   transitionDelay: 1
 --- !u!1 &842092418
@@ -12861,10 +12872,18 @@ MonoBehaviour:
   shuffleDuration: 1.5
   slotDelay: 0.4
   winEffect: {fileID: 919156180}
-  buttonPressSound: {fileID: 8300000, guid: d0e0e1634c593464ba12a4e2ab1089b6, type: 3}
-  spinningSound: {fileID: 8300000, guid: ff69fdce1ecaf804592d9090c4ae69a0, type: 3}
-  winSound: {fileID: 8300000, guid: 1a039ad157b5ec645aaa483fcc4072df, type: 3}
-  loseSound: {fileID: 8300000, guid: 23c532f5d8c183f4ea98c24bf3a942cc, type: 3}
+  buttonPressSound:
+    clip: {fileID: 8300000, guid: d0e0e1634c593464ba12a4e2ab1089b6, type: 3}
+    volume: 0.85
+  spinningSound:
+    clip: {fileID: 8300000, guid: ff69fdce1ecaf804592d9090c4ae69a0, type: 3}
+    volume: 0.4
+  winSound:
+    clip: {fileID: 8300000, guid: 1a039ad157b5ec645aaa483fcc4072df, type: 3}
+    volume: 0.18
+  loseSound:
+    clip: {fileID: 8300000, guid: 23c532f5d8c183f4ea98c24bf3a942cc, type: 3}
+    volume: 0.25
   spinCost: 20
   smallWinReward: 20
   firstSpinFree: 0
@@ -13204,7 +13223,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ambientMusic: {fileID: 8300000, guid: 123778ec6a9199f49ba56fc22ea3311b, type: 3}
-  musicVolume: 0.4
+  musicVolume: 0.94
   fadeOutDuration: 0.5
 --- !u!4 &1101373760
 Transform:
@@ -14582,7 +14601,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: c799ea49f1bd95d4ab065dbe7dea401a, type: 3}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1

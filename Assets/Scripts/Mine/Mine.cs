@@ -3,7 +3,7 @@ using UnityEngine;
 public class Mine : MonoBehaviour
 {
     public GameObject explosionPrefab; // The explosion effect, which also plays the sound
-    public AudioClip explosionSound; // Explosion sound
+    public Sound explosionSound;
     public float explosionDuration = 3f; // Time before the explosion is removed, long enough for its sound
     public int scorePenalty = 20; // Points to deduct when triggered
 
@@ -21,7 +21,7 @@ public class Mine : MonoBehaviour
         hasExploded = true;
 
         GameObject explosion = PooledObject.Spawn(explosionPrefab, transform.position, Quaternion.identity, explosionDuration);
-        explosion.GetComponent<AudioSource>().PlayOneShot(explosionSound);
+        explosionSound.PlayOn(explosion.GetComponent<AudioSource>());
 
         if (Inventory.Has(ShopItem.HardHat))
         {

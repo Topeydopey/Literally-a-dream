@@ -10,8 +10,7 @@ public class TrampleObject : MonoBehaviour
     public int scoreValue = 10;
     public bool isHuman = false; // Counted apart from trees for the ending
     public string trampleTag = "Cat"; // Tag of the object that can trample this
-    public AudioClip[] trampleSounds; // One is picked at random when trampled
-    public float soundVolume = 1f; // Volume of the trample sound (0 to 1)
+    public Sound[] trampleSounds; // One is picked at random when trampled
     public float trampledDespawnTime = 10f; // Time before the flattened version is removed, long enough to scroll off screen
 
     private bool isTrampled = false; // Ensure trample logic runs only once
@@ -36,8 +35,7 @@ public class TrampleObject : MonoBehaviour
 
         if (trampleSounds.Length > 0)
         {
-            AudioClip sound = trampleSounds[Random.Range(0, trampleSounds.Length)];
-            trampled.GetComponent<AudioSource>().PlayOneShot(sound, soundVolume);
+            trampleSounds[Random.Range(0, trampleSounds.Length)].PlayOn(trampled.GetComponent<AudioSource>());
         }
 
         int points = Inventory.Has(ShopItem.GoldenCat) ? scoreValue * 2 : scoreValue;

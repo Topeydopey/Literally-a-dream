@@ -19,10 +19,10 @@ public class SlotMachineSprites : MonoBehaviour
 
     public ParticleSystem winEffect; // Coins that burst out, more for bigger wins
 
-    public AudioClip buttonPressSound;
-    public AudioClip spinningSound;
-    public AudioClip winSound;
-    public AudioClip loseSound;
+    public Sound buttonPressSound;
+    public Sound spinningSound;
+    public Sound winSound;
+    public Sound loseSound;
 
     public int spinCost = 20; // Points deducted for each spin
     public int smallWinReward = 20; // Points rewarded for small win
@@ -165,12 +165,14 @@ public class SlotMachineSprites : MonoBehaviour
         ScoreManager.instance.AddScore(reward);
     }
 
-    private void PlaySound(AudioClip clip, bool loop = false)
+    // Only one at a time, so the result cuts off the spinning
+    private void PlaySound(Sound sound, bool loop = false)
     {
-        if (clip != null)
+        if (sound.clip != null)
         {
             audioSource.loop = loop;
-            audioSource.clip = clip;
+            audioSource.clip = sound.clip;
+            audioSource.volume = sound.volume;
             audioSource.Play();
         }
     }

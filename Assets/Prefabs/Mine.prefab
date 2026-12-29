@@ -48,7 +48,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   explosionPrefab: {fileID: 3279317217154997947, guid: b947e3f0766c539479d081d6d67b2df0, type: 3}
-  explosionSound: {fileID: 8300000, guid: 29a5636f95d1a104f8f2356ab741b7c4, type: 3}
+  explosionSound:
+    clip: {fileID: 8300000, guid: 29a5636f95d1a104f8f2356ab741b7c4, type: 3}
+    volume: 0.47
   explosionDuration: 3
   scorePenalty: 0
 --- !u!212 &333573669447084751

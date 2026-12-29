@@ -1121,6 +1121,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fadeOutAnimator: {fileID: 2076553627}
   audioSource: {fileID: 1788833063}
+  startSound:
+    clip: {fileID: 8300000, guid: c799ea49f1bd95d4ab065dbe7dea401a, type: 3}
+    volume: 0.9
   startButton: {fileID: 1365207802}
   transitionDelay: 3
 --- !u!1 &842092418
@@ -6924,7 +6927,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: c799ea49f1bd95d4ab065dbe7dea401a, type: 3}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1

@@ -6,6 +6,7 @@ public class MainMenuController : MonoBehaviour
 {
     public Animator fadeOutAnimator; // Reference to the fade-out animator
     public AudioSource audioSource; // Reference to the AudioSource
+    public Sound startSound;
     public Button startButton; // Reference to the Start button
     public float transitionDelay = 1f; // Delay after fade-out before loading the next scene
     private bool buttonClicked = false; // Tracks whether the button has been clicked
@@ -20,10 +21,7 @@ public class MainMenuController : MonoBehaviour
         startButton.interactable = false; // Disable the button
 
         // Play the sound effect
-        if (audioSource != null)
-        {
-            audioSource.Play();
-        }
+        startSound.PlayOn(audioSource);
 
         // Trigger the fade-out animation
         if (fadeOutAnimator != null)
