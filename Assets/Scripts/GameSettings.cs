@@ -7,10 +7,11 @@ public static class GameSettings
 {
     private const string VolumeKey = "Volume";
     private const string MutedKey = "Muted";
+    private const float StartingVolume = 0.7f; // Until the player picks their own
 
     public static float Volume // 0 to 1
     {
-        get => PlayerPrefs.GetFloat(VolumeKey, 1f);
+        get => PlayerPrefs.GetFloat(VolumeKey, StartingVolume);
         set
         {
             PlayerPrefs.SetFloat(VolumeKey, Mathf.Clamp01(value));
